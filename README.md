@@ -84,12 +84,6 @@ Copy the script into it:
 cp transmission-auto-quit/quit-transmission-when-done.sh ~/Scripts/
 ```
 
-Make it executable:
-
-```bash
-chmod +x ~/Scripts/quit-transmission-when-done.sh
-```
-
 ### 4. Select It in Transmission
 
 Go to **Settings > Transfers > Management**. Next to **Call script**, turn on **When download completes** and choose the script.
@@ -118,7 +112,11 @@ cat ~/Library/Logs/quit-transmission-when-done.log
 
 ## Troubleshooting
 
-**There's no log.** The script hasn't run yet, because it only runs after a download completes. If one already has, check that the script is executable, and that it's selected in Transmission.
+**There's no log.** The script hasn't run yet, because it only runs after a download completes. If one already has, check that the script is selected in Transmission. If it is, the script may not be executable, which can happen if you downloaded it without cloning the repo. To fix that:
+
+```bash
+chmod +x ~/Scripts/quit-transmission-when-done.sh
+```
 
 **The log says it could not read the torrent list.** The line above that one in the log gives the reason. Check that remote access is on, uses port 9091 and doesn't need a password.
 
